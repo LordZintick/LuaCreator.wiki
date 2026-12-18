@@ -3,6 +3,7 @@ This is the primary page that contains an exhaustive list of all functions in th
 
 Format:
 \<return type, or void if none\> \<method name\>(\<parameters\>) - \<description of what it does\>
+`?` at the end of a type means its optional (or might be `nil`).
 
 Notes:
 * For all places where an item, block, creative tab, or other element is needed or provided, it is provided as a string ID. Custom elements are CUSTOM:<element name>, while vanilla elements are Items.<ITEM_ID> or Blocks.<BLOCK_ID> respectively. Creative tabs are all uppercase and may be named differently than their display names. If needed, you can view the MCreator source code to see exactly what the different elements are called, or use printing to see it.

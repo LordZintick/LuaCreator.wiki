@@ -1,4 +1,5 @@
 # Main Lua API Reference
+This is the primary page that contains an exhaustive list of all functions in the current Lua-MCreator API, their method signatures, and their function/usage.
 
 Format:
 \<return type, or void if none\> \<method name\>(\<parameters\>) - \<description of what it does\>

@@ -56,6 +56,10 @@ This method returns a list table containing values from each of the inputs in or
 ## Resource Creation
 $`\color{#008000}{\textsf{\textbf{string createTag(type: string, identifier: string, values: table?)}}}`$ - Creates a new tag in the workspace with the specified `identifier` and storing the specified `type` of item. `values` can be defined to pre-populate the table with entries, but said entries must be string IDs. Returns the `identifier`.
 
+$`\color{#008000}{\textsf{\textbf{string? addLangEntry(key: string, translation: string, language: string?)}}}`$ - Creates a new language entry in either the specified language or `en_us`, and returns the previous value associated with the specified `key`, or `nil` if there wasn't one.
+
+$`\color{#008000}{\textsf{\textbf{string createSound(name: string, category: string, sounds: table, subtitle: string?)}}}`$ - Creates a new sound with the specified `name`, `category`, and `subtitle` (if provided). The `sounds` table is simply a list of `string` paths to sound files.
+
 $`\color{#008000}{\textsf{\textbf{string createTexture(textureTypeName: string, name: string, opts: table)}}}`$ - Creates a new texture resource of the specified `type` and with the specified `name`. `opts` are used to define the texture, and contain the following values:
 
 * width (optional, defaults to 16) - the width of the texture.
@@ -93,6 +97,12 @@ $`\color{#008000}{\textsf{\textbf{void error(message: string)}}}`$ - Logs a mess
 
 ## Miscellaneous
 $`\color{#008000}{\textsf{\textbf{void runScript(name: string, methodName: string)}}}`$ - Runs a certain method from a certain other Lua script in this workspace.
+
+$`\color{#008000}{\textsf{\textbf{string getWorkspaceFolder()}}}`$ - Returns the path of the mod workspace folder.
+
+$`\color{#008000}{\textsf{\textbf{string getUserHome()}}}`$ - Returns the path of the MCreator user home directory.
+
+$`\color{#008000}{\textsf{\textbf{string getScriptsFolder()}}}`$ - Returns the path of the plugin scripts directory for the current workspace.
 
 ***
 

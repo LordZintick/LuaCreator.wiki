@@ -48,6 +48,19 @@ $`\color{#008000}{\textsf{\textbf{table openComplexInputDialog(title: string, in
 * {type = "item", <no additional fields>} - adds an item picker.
 * {type = "block", <no additional fields>} - adds a block picker.
 * {type = "color", color: string? | table? (the starting color, either as a hex code or an ARGB table)} - adds a color picker with an optional starting color.
+* {type = "checkbox", label: string?, checked: boolean?} - adds a checkbox with an optional label and initial checked state.
+* {type = "dropdown", items: table} - adds a dropdown with a list of `string` items. The input returned from this component is the selected item.
+* {type = "panel", children: table?} - adds a sub-panel with a table of `children` formatted exactly like the `inputs` table of `openComplexInputDialog`. The input returned from this component is a `table` containing the inputs of all children.
+* {type = "scroll_panel", children: table?} - adds a sub-panel exactly like `type = "panel"`, but with a scroll bar if the contents are too big.
+* {type = "button", text: string?, onclick: function(context)?, cursor: string?} - adds a clickable button, with optional `text` within, an `onclick` function, and a `cursor` name for when users hover over the button.
+  * `onclick` is passed with a `context`, which is structured as follows:
+    * button: number - the button the user pressed; 0 for no button; 1 for left click/primary; 2 for middle-click; 3 for right click/secondary; 4, 5, and on for special extra buttons.
+    * count: number - the number of times the user clicked the button; 2 for double click, etc.
+    * x: number - the x position of the mouse on-screen.
+    * y: number - the y position of the mouse on-screen.
+    * control: boolean - whether the user has `CTRL` pressed down.
+    * shift: boolean - whether the user has `SHIFT` pressed down.
+    * alt: boolean - whether the user has `ALT` pressed down.
 
 This method returns a list table containing values from each of the inputs in order, skipping over inputs like line breaks and labels that are not actually inputs. The types of values depends on the input: number for the number picker, an ARGB table for a color picker, a list table of tab IDs for the creative tab picker, and strings everywhere else.
 
@@ -66,19 +79,19 @@ $`\color{#008000}{\textsf{\textbf{string createTexture(textureTypeName: string, 
 * height (optional, defaults to 16) - the height of the texture.
 * base (optional) - a base texture in the workspace that is cloned first before the `layers` are applied on top of it.
 * layers - a list of layer objects defining the layers of the image.
-** Each layer object is defined like this:
-** template (optional) - the texture template to use for this layer.
-** color (optional) - the recoloring to apply to this layer.
-** transform (optional) - a function(context: table) to apply for every pixel in the layer. The `context` has:
-*** w - the width of the layer.
-*** h - the height of the layer.
-*** x - the X position of the pixel, relative to the top-left 0, 0 pixel.
-*** y - the Y position of the pixel, relative to the top-left 0, 0 pixel.
-*** a - the alpha value of the pixel.
-*** r - the red value of the pixel.
-*** g - the green value of the pixel.
-*** b - the blue value of the pixel.
-** If none of these options are provided in the layer, an empty layer is created.
+  * Each layer object is defined like this:
+  * template (optional) - the texture template to use for this layer.
+  * color (optional) - the recoloring to apply to this layer.
+  * transform (optional) - a function(context: table) to apply for every pixel in the layer. The `context` has:
+    * w - the width of the layer.
+    * h - the height of the layer.
+    * x - the X position of the pixel, relative to the top-left 0, 0 pixel.
+    * y - the Y position of the pixel, relative to the top-left 0, 0 pixel.
+    * a - the alpha value of the pixel.
+    * r - the red value of the pixel.
+    * g - the green value of the pixel.
+    * b - the blue value of the pixel.
+  * If none of these options are provided in the layer, an empty layer is created.
 
 The method returns the name of the texture.
 
